@@ -1,3 +1,4 @@
+'use client';
 import { Sparkles, Github, Linkedin, Globe } from 'lucide-react';
 
 export default function Footer() {

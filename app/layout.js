@@ -3,6 +3,7 @@ import "./globals.css";
 import { authOptions } from "./api/auth/[...nextauth]/route";
 import { getServerSession } from "next-auth";
 import Providers from "./providers";
+import Footer from "@/components/navigation/footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -28,6 +29,7 @@ export default async function RootLayout({ children }) {
       >
         <Providers session={session}>
           {children}
+          <Footer />
         </Providers>
       </body>
     </html>

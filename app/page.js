@@ -1,10 +1,9 @@
 'use client';
 import React, { useState } from 'react';
-import { Sparkles,Brain, Zap, TrendingUp, Menu, X, Github, Linkedin, Globe } from 'lucide-react';
-import Header from '@/components/navigation/header';
-import Footer from '@/components/navigation/footer';
-import Flashcard from '@/components/flashcards/flashcard';
-import AuthModal from '@/components/ui/AuthModal';
+import { Brain, Zap, TrendingUp } from 'lucide-react';
+import Header from '@/components/navigation/landing-header';
+import Flashcard from '@/components/flashcards/flash-card';
+import AuthModal from '@/components/ui/auth-modal';
 
 export default function CramazingLanding() {
   const [cards,setCards]= useState([
@@ -156,9 +155,6 @@ export default function CramazingLanding() {
           </button>
         </div>
       </section>
-
-      {/* Footer */}
-      <Footer />
     </div>
   );
 }
