@@ -31,10 +31,6 @@ export default function CramazingLanding() {
   ])
 
   const [authModalOpen, setAuthModalOpen] = useState(false);
-  const closeModal = () => {
-    setAuthModalOpen(false);
-  };
-
 
   const handleGetStarted = () => {
     setAuthModalOpen(true);

@@ -3,9 +3,11 @@ import React from 'react';
 import { signIn, signOut } from 'next-auth/react';
 import { useSpring, animated } from '@react-spring/web';
 import { Sparkles, X, Github } from 'lucide-react';
-import { useRouter } from 'next/router';
+import { useRouter } from 'next/navigation';
 
 export default function AuthModal({ isOpen, onClose }) {
+  const router = useRouter();
+
   // Backdrop animation
   const backdropSpring = useSpring({
     opacity: isOpen ? 1 : 0,
@@ -22,13 +24,13 @@ export default function AuthModal({ isOpen, onClose }) {
   if (!isOpen) return null;
 
   const onGoogleAuth = () => {
-    signIn('google')
+    signIn('google', {callbackUrl: '/home'});
     console.log('Google OAuth initiated');
   };
 
   const onGithubAuth = () => {
     console.log('GitHub OAuth initiated');
-    signIn('github');
+    signIn('github', {callbackUrl: '/home'});
   };
 
   return (
